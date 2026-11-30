@@ -2,6 +2,34 @@
   --color-red: #9b0000;
   --color-dark: #1a1a1a;
   --color-white: #ffffff;
+  /* Widest the page content ever gets; wider screens center it. */
+  --container: 90rem;
+}
+
+/* ===== Fluid desktop scale =====
+   The desktop layout is designed at 16px on a ~1440-1536px wide laptop.
+   Every size in this file is in rem, so changing the root font size scales
+   the whole design together:
+     - narrower / shorter than the design size -> scales down (to 14px), so
+       the hero still fits in one screen on small laptops;
+     - the design size itself -> exactly 16px, nothing changes;
+     - bigger monitors -> grows gently (about 22px on a 2560x1440 screen,
+       capped at 30px), so nothing looks tiny or lost on a large display.
+   rem here resolves against the browser's own default size, so a visitor's
+   font-size preference is still respected. Phones and tablets (<= 1024px)
+   are untouched and stay at 16px. */
+@media (min-width: 1025px) {
+  html {
+    font-size: clamp(
+      0.875rem,
+      min(
+        1.1112vw,
+        2.105vh,
+        max(1rem, min(0.5859vw + 0.4375rem, 1.176vh + 0.4125rem))
+      ),
+      1.875rem
+    );
+  }
 }
 
 * {
@@ -65,11 +93,11 @@ html {
 
 .navbar.is-scrolled {
   background-color: var(--color-white);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 0.625rem rgba(0, 0, 0, 0.08);
 }
 
 .navbar-logo img {
-  height: 44px;
+  height: 2.75rem;
   width: auto;
   display: block;
 }
@@ -139,9 +167,9 @@ html {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 32px;
-  height: 32px;
+  gap: 0.3125rem;
+  width: 2rem;
+  height: 2rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -208,7 +236,7 @@ html {
     width: 100%;
     padding: 1.5rem 0 2rem;
     background-color: var(--color-white);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15);
     z-index: 50;
   }
 
@@ -247,7 +275,7 @@ html {
 @keyframes heroFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(0.75rem);
   }
   to {
     opacity: 1;
@@ -267,18 +295,21 @@ html {
   /* Sized to fit alongside the navbar + wrapper padding within a
      single viewport height, so the whole hero card is visible
      without needing to scroll. */
-  min-height: calc(100vh - 120px);
+  min-height: calc(100vh - 7.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: 2rem 4rem;
+  /* On wide screens the card stays full-width but its content is held to
+     the same centered column as the rest of the page, instead of drifting
+     out to the far left / far right edges. */
+  padding: 2rem max(4rem, calc((100% - 86rem) / 2));
   text-align: left;
   background-image: url('../assets/images/coach-musculation-montpellier-competition.jpeg');
   background-size: cover;
   background-position: center 25%;
   background-repeat: no-repeat;
-  border-radius: 24px;
+  border-radius: 1.5rem;
   overflow: hidden;
 }
 
@@ -296,10 +327,9 @@ html {
 }
 
 .hero-logo {
-  height: 96px;
+  height: 6rem;
   width: auto;
   display: block;
-  margin-top: -8.5rem;
   margin-bottom: 1rem;
 }
 
@@ -350,7 +380,7 @@ html {
   line-height: 1.5;
   max-width: 32rem;
   color: var(--color-white);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 0.5rem rgba(0, 0, 0, 0.45);
   margin-top: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -402,12 +432,12 @@ html {
   position: relative;
   z-index: 2;
   background-color: var(--color-white);
-  border-radius: 16px;
+  border-radius: 1rem;
   padding: 2rem;
   width: 100%;
-  max-width: 380px;
+  max-width: 23.75rem;
   flex-shrink: 0;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.25);
 }
 
 .hero-form h2 {
@@ -432,7 +462,7 @@ html {
   color: var(--color-dark);
   background-color: #f4f4f4;
   border: 1px solid #ddd;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   padding: 0.75rem 1rem;
   resize: none;
 }
@@ -452,7 +482,7 @@ html {
   color: var(--color-white);
   background-color: var(--color-red);
   border: none;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   padding: 0.85rem;
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -480,8 +510,8 @@ html {
 }
 
 .hero-form-dot {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background-color: var(--color-red);
   flex-shrink: 0;
@@ -495,7 +525,7 @@ html {
   }
   50% {
     opacity: 0.7;
-    box-shadow: 0 0 0 5px rgba(155, 0, 0, 0);
+    box-shadow: 0 0 0 0.3125rem rgba(155, 0, 0, 0);
   }
 }
 
@@ -511,13 +541,71 @@ html {
   }
 }
 
-/* Desktop-only hero content offset — kept isolated so it never touches
-   mobile. Nudges the logo/reviews/H1/subheading/CTA block up from its
-   naturally-centered position within the tall desktop hero card. */
+/* Desktop-only hero content layout — kept isolated so it never touches
+   mobile. The text block (reviews -> CTA) is vertically centered in the
+   card and the logo sits just above it. Rows 1 and 6 are equal flexible
+   spacers, so the text stays centered whenever there is room; when the
+   viewport is short, the top spacer can't shrink below the logo, so the
+   logo is never pushed out of the card (it used to be clipped). */
 @media (min-width: 769px) {
   .hero-content {
-    margin-top: -9rem;
-    transform: translateY(5.5rem);
+    /* The card's own height (see .hero min-height) minus its 2rem top and
+       bottom padding. A fixed height — rather than stretching — is what
+       lets the bottom spacer give way first on short screens without the
+       card growing past one screen. */
+    height: calc(100vh - 11.5rem);
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) repeat(4, auto) 1fr;
+    justify-items: start;
+    transform: translateY(0.25rem);
+  }
+
+  .hero-logo {
+    grid-row: 1;
+    align-self: end;
+    margin-top: -1rem;
+  }
+
+  .hero-reviews {
+    grid-row: 2;
+  }
+
+  .hero-content .hero-tagline {
+    grid-row: 3;
+  }
+
+  /* Grid items' margins don't collapse the way block margins do, so trim
+     this one to keep the same 1rem gap under the H1. */
+  .hero-subheading {
+    grid-row: 4;
+    margin-top: 0.25rem;
+  }
+
+  .hero-cta-group {
+    grid-row: 5;
+  }
+}
+
+/* With the contact form beside it, size the H1 from the room actually left
+   for it so "COACH DE MUSCULATION" always stays on one line. */
+@media (min-width: 1025px) {
+  .hero-content .hero-tagline {
+    font-size: clamp(2rem, calc((100vw - 37.25rem) / 10.4), 4.5rem);
+  }
+}
+
+/* Short desktop/tablet viewports (small laptops, landscape tablets): there
+   isn't room for the logo above the text, so drop it from the hero and show
+   the navbar logo from the start instead — same swap the mobile layout does. */
+@media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px),
+       (min-width: 1025px) and (max-height: 660px) {
+  .hero-logo {
+    display: none;
+  }
+
+  .navbar-logo {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -534,7 +622,7 @@ html {
     justify-content: center;
     padding: 2rem;
     text-align: center;
-    border-radius: 16px;
+    border-radius: 1rem;
   }
 
   .hero-logo {
@@ -591,7 +679,7 @@ html {
 .qualify-card {
   position: relative;
   background: linear-gradient(135deg, #1a1a1a 0%, #3a0000 100%);
-  border-radius: 16px;
+  border-radius: 1rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -600,7 +688,7 @@ html {
 .qualify-visual {
   position: relative;
   width: 100%;
-  height: 320px;
+  height: 20rem;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -611,18 +699,18 @@ html {
   width: auto;
   max-width: 80%;
   object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+  border-radius: 0.875rem;
+  box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.35);
 }
 
 .qualify-float {
   position: absolute;
-  width: 140px;
-  height: 110px;
+  width: 8.75rem;
+  height: 6.875rem;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   border: 3px solid var(--color-white);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
 }
 
 .qualify-float-1 {
@@ -671,15 +759,15 @@ html {
 
 .qualify-icon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
   background-color: var(--color-red);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 0.1rem;
-  padding: 6px;
+  padding: 0.375rem;
 }
 
 .qualify-icon img {
@@ -698,9 +786,13 @@ html {
   .qualify-card {
     flex-direction: row;
     align-items: stretch;
-    border-radius: 24px;
+    border-radius: 1.5rem;
     overflow: visible;
-    min-height: 480px;
+    min-height: 30rem;
+    /* Centered column on wide screens (1rem wider each side than the text
+       sections, as on the laptop design). */
+    max-width: calc(var(--container) + 2rem);
+    margin-inline: auto;
   }
 
   .qualify-visual {
@@ -719,8 +811,8 @@ html {
   }
 
   .qualify-float {
-    width: 320px;
-    height: 250px;
+    width: 20rem;
+    height: 15.625rem;
   }
 
   .qualify-float-1 {
@@ -731,8 +823,8 @@ html {
   .qualify-float-2 {
     left: 16rem;
     bottom: -4.5rem;
-    width: 260px;
-    height: 200px;
+    width: 16.25rem;
+    height: 12.5rem;
   }
 
   .qualify-content {
@@ -745,7 +837,7 @@ html {
 
   .qualify-content h2 {
     font-size: clamp(1.8rem, 2.8vw, 2.4rem);
-    max-width: 600px;
+    max-width: 37.5rem;
   }
 
   .qualify-list li {
@@ -754,9 +846,9 @@ html {
   }
 
   .qualify-icon {
-    width: 42px;
-    height: 42px;
-    padding: 9px;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0.5625rem;
     margin-top: 0;
   }
 }
@@ -768,7 +860,7 @@ html {
   }
 
   .qualify-visual {
-    height: 300px;
+    height: 18.75rem;
   }
 
   .qualify-main-photo {
@@ -777,7 +869,7 @@ html {
 
   .qualify-float {
     width: 85%;
-    max-width: 360px;
+    max-width: 22.5rem;
     height: auto;
     aspect-ratio: 4 / 3;
     border: none;
@@ -846,7 +938,7 @@ html {
   /* height is set by JS to fit the photos + curve */
   /* single shared vanishing point = real curved-screen depth:
      photos pushed back in Z genuinely shrink and converge */
-  perspective: 1100px;
+  perspective: 68.75rem;
   perspective-origin: 50% 50%;
 }
 
@@ -854,10 +946,10 @@ html {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 14px;
+  border-radius: 0.875rem;
   overflow: hidden;
   background-color: var(--color-dark);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1.125rem 2.125rem rgba(0, 0, 0, 0.22);
   will-change: transform, filter;
   backface-visibility: hidden;
 }
@@ -878,17 +970,17 @@ html {
    too, since :hover never fires there) */
 .cc-zoom-hint {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.85);
   color: var(--color-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.25);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -899,13 +991,13 @@ html {
 
 @media (max-width: 768px) {
   .cc-zoom-hint {
-    width: 28px;
-    height: 28px;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 
   .cc-zoom-hint svg {
-    width: 15px;
-    height: 15px;
+    width: 0.9375rem;
+    height: 0.9375rem;
   }
 }
 
@@ -952,8 +1044,8 @@ html {
   display: block;
   max-width: 100%;
   max-height: 75vh;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border-radius: 0.75rem;
+  box-shadow: 0 1.25rem 3.75rem rgba(0, 0, 0, 0.5);
 }
 
 .cc-lightbox-cta {
@@ -980,8 +1072,8 @@ html {
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border: none;
   border-radius: 50%;
   background-color: var(--color-white);
@@ -1016,8 +1108,8 @@ html {
   .cc-lightbox-close {
     top: 1rem;
     right: 1rem;
-    width: 38px;
-    height: 38px;
+    width: 2.375rem;
+    height: 2.375rem;
     font-size: 1.5rem;
   }
 }
@@ -1047,10 +1139,10 @@ html {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 460px;
+  max-width: 28.75rem;
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: 16px;
+  border-radius: 1rem;
   background: linear-gradient(135deg, #1a1a1a 0%, #3a0000 100%);
 }
 
@@ -1059,8 +1151,8 @@ html {
   top: 1rem;
   right: 1rem;
   z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border: none;
   border-radius: 50%;
   background-color: var(--color-white);
@@ -1185,7 +1277,7 @@ body.modal-open {
 @media (min-width: 769px) {
   .contact-modal-card {
     flex-direction: row;
-    max-width: 900px;
+    max-width: 56.25rem;
   }
 
   .contact-modal-panel {
@@ -1230,7 +1322,7 @@ body.modal-open {
 }
 
 .instagram-eyebrow-line {
-  width: 26px;
+  width: 1.625rem;
   height: 2px;
   background-color: var(--color-red);
 }
@@ -1293,7 +1385,7 @@ body.modal-open {
 .instagram-feed {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 0.5rem;
   background-color: var(--color-white);
 }
 
@@ -1375,7 +1467,7 @@ body.modal-open {
   .hero {
     transform: scale(var(--hero-scale, 1));
     transform-origin: center center;
-    border-radius: calc(24px + var(--hero-progress, 0) * 20px);
+    border-radius: calc(1.5rem + var(--hero-progress, 0) * 1.25rem);
     will-change: transform;
   }
 
@@ -1385,9 +1477,9 @@ body.modal-open {
   .gallery {
     position: relative;
     z-index: 2;
-    border-top-left-radius: 32px;
-    border-top-right-radius: 32px;
-    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.18);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    box-shadow: 0 -18px 2.5rem rgba(0, 0, 0, 0.18);
   }
 
   /* Sections after the curtain must also sit above the pinned hero and
@@ -1408,6 +1500,25 @@ body.modal-open {
   }
 }
 
+/* Very short viewports (landscape phones, tiny windows): a hero pinned to
+   one screen-height can't hold its content, so let it take its natural
+   height and scroll normally rather than clipping the buttons / form. */
+@media (min-width: 769px) and (max-height: 600px) {
+  .hero-wrapper {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-content {
+    height: auto;
+  }
+}
+
 /* ===== Profile / trust section ("qui suis-je") ===== */
 .profile {
   background-color: var(--color-white);
@@ -1417,7 +1528,7 @@ body.modal-open {
 }
 
 .profile-inner {
-  max-width: 1440px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 
@@ -1481,11 +1592,11 @@ body.modal-open {
 .profile-photo {
   display: block;
   width: 100%;
-  height: 320px;
+  height: 20rem;
   object-fit: cover;
   object-position: center 20%;
-  border-radius: 16px;
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.35);
 }
 
 .profile-content {
@@ -1537,8 +1648,8 @@ body.modal-open {
     rgba(0, 0, 0, 0.55) 45%,
     rgba(0, 0, 0, 0) 100%
   );
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
   /* Purely informational, so it never intercepts taps on the photo. */
   pointer-events: none;
 }
@@ -1555,13 +1666,13 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background-color: var(--color-red);
   color: var(--color-white);
   margin-bottom: 0.2rem;
-  padding: 6px;
+  padding: 0.375rem;
 }
 
 /* Source icons are black line-art, so flip them to white to read on the
@@ -1631,8 +1742,8 @@ body.modal-open {
 /* Full-colour on purpose: gold vs silver is the meaning, so these icons
    never get the white-out filter used on the qualify-list icons. */
 .palmares-tally-item img {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   object-fit: contain;
 }
 
@@ -1658,8 +1769,8 @@ body.modal-open {
 
 .palmares-medal {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   object-fit: contain;
 }
 
@@ -1708,22 +1819,22 @@ body.modal-open {
   .profile-photo {
     height: auto;
     aspect-ratio: 4 / 5;
-    border-radius: 24px;
+    border-radius: 1.5rem;
   }
 
   /* Roomier overlay + corners matching the larger desktop photo radius. */
   .profile-stats {
     gap: 1rem;
     padding: 4rem 1.25rem 1.5rem;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
+    border-bottom-left-radius: 1.5rem;
+    border-bottom-right-radius: 1.5rem;
   }
 
   .profile-stat-icon {
-    width: 42px;
-    height: 42px;
+    width: 2.625rem;
+    height: 2.625rem;
     margin-bottom: 0.25rem;
-    padding: 8px;
+    padding: 0.5rem;
   }
 
   .profile-stat-label {
@@ -1758,7 +1869,7 @@ body.modal-open {
 }
 
 .pricing-inner {
-  max-width: 1440px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 
@@ -1826,7 +1937,7 @@ body.modal-open {
   flex-direction: column-reverse;
   background: var(--color-red);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
+  border-radius: 1.5rem;
   overflow: hidden;
 }
 
@@ -1834,7 +1945,7 @@ body.modal-open {
 .plan-card--light {
   background: var(--color-white);
   border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 0.75rem 1.875rem rgba(0, 0, 0, 0.07);
 }
 
 /* Right card — solid brand red (same red as the CTA buttons); flip the CTA
@@ -1909,7 +2020,7 @@ body.modal-open {
 
 .plan-image {
   width: 100%;
-  height: 220px;
+  height: 13.75rem;
   object-fit: cover;
   object-position: center 20%;
   display: block;
@@ -2139,8 +2250,8 @@ body.modal-open {
     width: auto;
     height: auto;
     aspect-ratio: 2 / 3;
-    max-height: 460px;
-    border-radius: 16px;
+    max-height: 28.75rem;
+    border-radius: 1rem;
     margin: 1rem 1rem 1rem 0;
     object-position: center 20%;
   }
@@ -2178,7 +2289,7 @@ body.modal-open {
 }
 
 .footer-cta-line {
-  width: 26px;
+  width: 1.625rem;
   height: 2px;
   background-color: var(--color-red);
 }
@@ -2221,11 +2332,11 @@ body.modal-open {
 }
 
 .footer-brand {
-  max-width: 340px;
+  max-width: 21.25rem;
 }
 
 .footer-logo {
-  height: 56px;
+  height: 3.5rem;
   width: auto;
   margin-bottom: 1rem;
 }
@@ -2321,9 +2432,10 @@ body.modal-open {
   /* The pinned content shrinks and rounds as the footer covers it. */
   .instagram-inner {
     width: 100%;
+    max-width: calc(var(--container) + 2rem);
     transform: scale(var(--insta-scale, 1));
     transform-origin: center center;
-    border-radius: calc(24px + var(--insta-progress, 0) * 20px);
+    border-radius: calc(1.5rem + var(--insta-progress, 0) * 1.25rem);
     will-change: transform;
   }
 
@@ -2336,9 +2448,9 @@ body.modal-open {
     display: flex;
     flex-direction: column;
     padding: 4rem 3rem 2rem;
-    border-top-left-radius: 32px;
-    border-top-right-radius: 32px;
-    box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.18);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    box-shadow: 0 -18px 2.5rem rgba(0, 0, 0, 0.18);
   }
 
   /* CTA fills the space above the footer columns and centers within it. */
@@ -2355,6 +2467,15 @@ body.modal-open {
     flex-direction: row;
     justify-content: space-between;
     gap: 3rem;
+  }
+
+  /* The dark footer stays full-width; its content is held to the shared
+     centered column so the three columns don't drift apart on wide screens. */
+  .footer-cta,
+  .footer-body {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
   }
 
   .footer-brand {
@@ -2375,7 +2496,7 @@ body.modal-open {
   align-items: flex-end;
   gap: 0.85rem;
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(1.25rem);
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -2401,11 +2522,11 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  width: 320px;
+  width: 20rem;
   max-width: calc(100vw - 3rem);
   transform-origin: bottom right;
   opacity: 0;
-  transform: translateY(12px) scale(0.9);
+  transform: translateY(0.75rem) scale(0.9);
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2418,9 +2539,9 @@ body.modal-open {
 
 .whatsapp-card {
   background-color: var(--color-white);
-  border-radius: 18px;
+  border-radius: 1.125rem;
   padding: 1.25rem 1.35rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0.75rem 1.875rem rgba(0, 0, 0, 0.18);
 }
 
 .whatsapp-card h4 {
@@ -2446,13 +2567,13 @@ body.modal-open {
 }
 
 .whatsapp-avatar {
-  width: 54px;
-  height: 54px;
+  width: 3.375rem;
+  height: 3.375rem;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0.375rem 1rem rgba(0, 0, 0, 0.25);
 }
 
 .whatsapp-chat-btn {
@@ -2467,7 +2588,7 @@ body.modal-open {
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(155, 0, 0, 0.3);
+  box-shadow: 0 0.5rem 1.25rem rgba(155, 0, 0, 0.3);
   transition: opacity 0.2s ease;
 }
 
@@ -2478,15 +2599,15 @@ body.modal-open {
 /* The toggle button: WhatsApp glyph <-> X, crossfading + rotating. */
 .whatsapp-toggle {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 3.625rem;
+  height: 3.625rem;
   flex-shrink: 0;
   border: none;
   background-color: var(--color-red);
   color: var(--color-white);
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.3);
   transition: transform 0.2s ease;
 }
 
@@ -2527,12 +2648,12 @@ body.modal-open {
   }
 
   .whatsapp-panel {
-    width: 340px;
+    width: 21.25rem;
   }
 
   .whatsapp-toggle {
-    width: 64px;
-    height: 64px;
+    width: 4rem;
+    height: 4rem;
   }
 }
 
@@ -2541,5 +2662,47 @@ body.modal-open {
   .whatsapp-icon {
     transition: opacity 0.2s ease;
     transform: none;
+  }
+}
+
+/* ===== Icon sizes =====
+   These SVGs carry fixed width/height attributes in the markup; sizing them
+   here in rem lets them follow the fluid desktop scale like everything else
+   (the values equal the attribute sizes at the default 16px). */
+.navbar-socials svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.navbar-socials-mobile svg,
+.footer-socials svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.whatsapp-icon-wa svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.whatsapp-icon-close svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.plan-feature-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.instagram-post-overlay svg {
+  width: 2.625rem;
+  height: 2.625rem;
+}
+
+@media (min-width: 769px) {
+  .cc-zoom-hint svg {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 }

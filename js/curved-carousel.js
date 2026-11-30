@@ -121,6 +121,10 @@
   function configure() {
     const w = container.clientWidth;
     const mobile = w < 768;
+    // 1 on phones/tablets and at the laptop design size; see below.
+    const k = mobile
+      ? 1
+      : (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
 
     if (mobile) {
       // size from the viewport: one dominant centered photo with the
@@ -132,10 +136,14 @@
     } else {
       // Fixed size — does NOT depend on how many photos exist, so
       // adding more later never shrinks the ones already there.
-      cardW = 340;   // photo width  (big — client work showcase)
-      cardH = 460;   // photo height (tall)
-      gap = 36;      // space between photos
-      amp = 80;      // how far the outer photos sit LOWER (dome)
+      // The pixel values are the design size at a 16px root font; `k`
+      // follows the fluid desktop scale set on <html> in style.css, so
+      // the photos grow on big monitors (and shrink on small laptops)
+      // together with the rest of the page.
+      cardW = Math.round(340 * k);   // photo width  (big — client work showcase)
+      cardH = Math.round(460 * k);   // photo height (tall)
+      gap = Math.round(36 * k);      // space between photos
+      amp = Math.round(80 * k);      // how far the outer photos sit LOWER (dome)
       rot = 7;       // outward-down tilt at the edges (deg)
       bendY = 28;    // rotateY at the edges (deg) — bends photos away
       shrink = 0.10; // edge photos up to this much smaller
@@ -158,9 +166,9 @@
       ? cardW / 2 - w / 2
       : cardW / 2 - w / 2 + step / 2;
 
-    const stageH = cardH + amp + 48;
+    const stageH = cardH + amp + Math.round(48 * k);
     container.style.height = stageH + 'px';
-    baseTop = 24; // top edge of the middle (highest) photo
+    baseTop = Math.round(24 * k); // top edge of the middle (highest) photo
   }
 
   function alignBelt() {
