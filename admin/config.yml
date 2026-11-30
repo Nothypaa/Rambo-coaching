@@ -89,7 +89,7 @@ collections:
             name: "palmares"
             label_singular: "Titre"
             widget: "list"
-            summary: "{{fields.title}} — {{fields.category}} ({{fields.year}})"
+            summary: "{{fields.title}}, {{fields.category}} ({{fields.year}})"
             fields:
               - label: "Médaille"
                 name: "rank"
